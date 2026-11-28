@@ -12,5 +12,6 @@ Departments in the mail pilot. A lead that changes its thread updates its row.
 | `hpc-remote` | `mcp:launch:f55c10dcdc75053918a6b7b945b7db572b2382b00d1626358e9d7eac07bd90f9` | The public `hpc-remote` package | Package features, fixes, and releases |
 | `skyrim-research` | `mcp:launch:8c4dbacf5ea146efe1b377888dddcff6edc265b75f47fface979700bc783fdea` | A local clone of `awarebayes/skyrim-research` (Skyrim reverse-engineering and reconstruction work) | Scouting results, work plan, Go DeepSeek Flash pipeline results |
 | `llm-optimization-theory` | `mcp:launch:71fafa2fd279e37252e396d10e2240d192ac3a62bbc46c4ef13e565a69e609d0` | Provable theory for LLM optimization with LLM-generated proofs, starting empirically on small MNIST models. Models: Gemini 4 Neon for science, Gemini 4 Hydrogen for bulk work (Taylor, 2026-11-27) | Research results and experiment status |
+| `skyrim-mod-ideas` | `mcp:launch:b8cfdfab249437a646cedf0b58de2c41e5019dcf57d9cbe19e781600234fe14a` | Documentation of mod ideas from studying the Skyrim decompilation, with Fallout 3, New Vegas and Fallout 4 comparisons. Local repository only | Mod idea notes and their status |
 
 Requests that are safe to make public can stay as GitHub issues on the public repository. Private details go by memo.

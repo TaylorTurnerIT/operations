@@ -1,8 +1,29 @@
 # Model tiers
 
-Recorded 2026-11-02 at the user's direction (Luna → Terra → Sol on Codex). Revised 2026-11-13 after Taylor changed the plans. The first section below applies now. Where a later section conflicts with it, the first section wins.
+Recorded 2026-11-02 at the user's direction (Luna → Terra → Sol on Codex). Revised 2026-11-13 for Claude Max 5x, OpenCode Go, and Codex Plus. Revised 2026-12-22 to **Antigravity only** at Taylor's direction. The first section below applies now. Where a later section conflicts with it, the first section wins.
 
-## Plans and pools (from 2026-11-13)
+## Active policy: Antigravity only (from 2026-12-22)
+
+On 2026-12-22, Taylor stated in [ML paper forensics](t3-thread://v2/3e277669-74f3-4705-bb1b-012dfe5868ff/d88d5474-8a9f-4667-b6d4-7f4ea937b581) (position 577, `createdBy: user`): "Horribly outdated. Tell operations we only have antigravity. We use neon for most things, helium for bulk work, occasionally throw in some Opus or Sonnet when a third party opinion / second vendor opinion is requested."
+
+Verified against T3 `orchestrator_capabilities` on 2026-12-22: `claudeAgent` is unauthenticated, `opencode` is disabled, and `antigravity` provides both Gemini and Claude models. (`codex/gpt-6-luna` is still available with limited quota; use it only when Taylor asks for it.)
+
+| Role | Provider and model ID | Label | Notes |
+| --- | --- | --- | --- |
+| Most work (leads, owners, decisions, routine review) | `antigravity/gemini-4-neon` (or `antigravity/gemini-pro-orchestrator-neon` for orchestrator threads) | Gemini Neon / Orchestrator (Neon) | Default tier for department leads, team owners, and non-bulk work. |
+| Bulk work | `antigravity/gemini-helium` | Gemini Helium | First attempt for bulk implementation, high-volume audits, mechanical refactors, and long investigations. |
+| Second-vendor / third-party opinion (occasional) | `antigravity/claude-opus-5-5` or `antigravity/claude-sonnet-5-5` | Claude Opus 5.5 / Claude Sonnet 5.5 | Hosted on Antigravity. Use occasionally when a third-party or second-vendor opinion is requested, or for high-stakes independent review. |
+
+Rules for the Antigravity-only policy:
+
+- **Always set the model explicitly** on every delegated task and every new thread. Do not rely on defaults.
+- **Escalation ladder:** Send bulk work to Helium first. Allow at most one retry with the exact failure output and file list. Escalate to Neon if the retry fails. Use Opus 5.5 or Sonnet 5.5 occasionally when a second-vendor opinion is requested. Drop back to Helium for bulk follow-up work.
+- **Independent review inputs:** Give a second-vendor reviewer the diff, the brief, and the test results, not the full thread history.
+- **Keep general cost controls active:** Scripts wait and models do not (no polling loops). Batch sibling completion notices, keep owner context compact, and do not re-read static instructions on every turn.
+- **Usage monitoring gap (unverified limits):** `local.claude-usage-sampler` and `local.codex-usage-sampler` do not measure Antigravity usage. Antigravity quota limits and burn rates are currently unverified. If a rate limit stops a worker, treat it as a recoverable interruption and resume after reset. Do not switch providers without Taylor's approval.
+- **Other Antigravity models:** `gemini-4-carbon`, `gemini-4-hydrogen`, and `gemini-pro-orchestrator` also appear in the Antigravity catalog (for example, `llm-optimization-theory` recorded a 2026-11-27 Hydrogen override). Use Neon and Helium by default unless a project has a Taylor-approved override.
+
+## Retired plans and pools (2026-11-13, superseded 2026-12-22)
 
 Taylor changed the plans: ChatGPT $100 → $20 (Plus), Claude $20 → $100 (Max 5x), and added OpenCode Go ($10). Taylor said the leftover Codex credits are "free reign but don't be wasteful", and said Go is for DeepSeek Flash and Muse only.
 
@@ -66,6 +87,8 @@ Share of total model tokens: about 70% Luna, 20% Terra, 10% Sol. This mix costs 
 
 ## Escalation ladder
 
+(Superseded 2026-12-22 by the Antigravity-only section above.)
+
 1. A cheap worker (Luna, or Go DeepSeek Flash for a bounded, low-risk task) attempts the task.
 2. If the result fails, the worker gets one retry with the exact failure output and a clearer brief.
 3. If the retry fails, the owner takes over (Sonnet 5.5 or Terra). Do not give the cheap worker a third attempt.
@@ -75,6 +98,8 @@ Share of total model tokens: about 70% Luna, 20% Terra, 10% Sol. This mix costs 
 Escalate on evidence: a failing test, a repeated wrong diff, or a design question. Do not escalate on a feeling that the task is hard.
 
 ## Bot review
+
+(Superseded 2026-12-22 by the Antigravity-only section above.)
 
 Luna and Claude Haiku 5.5 do the routine passes. Codex Sol is the senior reviewer (2026-11-13): the review gate on a frozen source, risky diffs, and disputed findings. Terra no longer arbitrates a disputed finding. Sol does.
 

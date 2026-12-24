@@ -2,6 +2,19 @@
 
 Anyone can add a proposal. Newest goes first. Each one needs an incident, the smallest change, and a way to know that it worked.
 
+## Enforce local storage hygiene and artifact offload across departments (2026-12-24)
+
+- **Incident:** The 2026-12-24 MacBook disk audit (run from [Mudcrab — Department Lead](t3-thread://v2/3e277669-74f3-4705-bb1b-012dfe5868ff/fe3846fb-51ac-462b-8a25-22fd201c30da), positions 31984 and 31993) found over 200 GiB of reclaimable local storage across departments from three recurring patterns:
+  1. Per-worktree dependency and build duplication (multiple physical copies of Lean/Mathlib packages, separate Rust `target/` trees per worktree, and unpruned worktrees holding `node_modules/` and `dist/`).
+  2. Orphaned background dev/preview servers (`ppid=1`) and leaked `/private/tmp/nix-shell.*` directories.
+  3. Unbounded local evidence bundles, overlays, and finished experiment outputs instead of archiving cold artifacts to the homelab.
+- **Change:**
+  1. Reference the cross-project `homelab-artifact-offload` skill in `skills/lead-technical-department/SKILL.md` under scarce-resource management so every department enforces worktree retirement, shared build/dependency caches, background server cleanup, and homelab archiving for cold artifacts.
+  2. Symlink `homelab-artifact-offload` and `lead-technical-department` into Antigravity's live skill directory (`~/.gemini/config/skills`, not only `~/.gemini/skills`), because Antigravity currently loads only skills symlinked there.
+- **Check:** No retired worktree leaves duplicated `target/`, `node_modules/`, or `mathlib` trees behind; background servers exit when tasks finish; cold evidence and finished runs are indexed locally and archived off the MacBook; Antigravity sessions list both skills automatically.
+- **Unknowns:** Homelab root-disk redundancy and backup policy remain unverified (noted in the local data-retirement registry); verify backup protection before deleting the only Mac copy of irreplaceable data.
+- **Status:** Proposal logged 2026-12-24. Skill pointer staged on branch `skill-storage-hygiene` (awaiting Taylor's approval to merge). Antigravity skill symlinks await Taylor's OK.
+
 ## Stop Sol from being the default (2026-11-13)
 
 - **Incident:** Sol was 3–4% of weighted Codex cost on 2026-11-05 and 2026-11-06, and absent on 2026-11-07 and 2026-11-08. It returned on 2026-11-09 at 58%, and was 79–100% on 2026-11-10 to 2026-11-12. From 2026-11-09 to 2026-11-13, Sol had about 4.1 million fresh input plus output tokens, against 2.4 million for Terra and 4.9 million for Luna. Weighted by tier cost (Sol 1, Terra 0.5, Luna 0.08), that is about 72% Sol, 21% Terra and 7% Luna. This is an estimate that ignores cached re-reads. The target was 10% Sol. Source: `~/.t3/userdata/usage-scan-cache-v12.json`.

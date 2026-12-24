@@ -13,7 +13,7 @@ Anyone can add a proposal. Newest goes first. Each one needs an incident, the sm
   2. Symlink `homelab-artifact-offload` and `lead-technical-department` into Antigravity's live skill directory (`~/.gemini/config/skills`, not only `~/.gemini/skills`), because Antigravity currently loads only skills symlinked there.
 - **Check:** No retired worktree leaves duplicated `target/`, `node_modules/`, or `mathlib` trees behind; background servers exit when tasks finish; cold evidence and finished runs are indexed locally and archived off the MacBook; Antigravity sessions list both skills automatically.
 - **Unknowns:** Homelab root-disk redundancy and backup policy remain unverified (noted in the local data-retirement registry); verify backup protection before deleting the only Mac copy of irreplaceable data.
-- **Status:** Proposal logged 2026-12-24. Skill pointer staged on branch `skill-storage-hygiene` (awaiting Taylor's approval to merge). Antigravity skill symlinks await Taylor's OK.
+- **Status:** Done 2026-12-24: `SKILL.md` pointer merged to `main`, and both Antigravity skill symlinks installed in `~/.gemini/config/skills`. Homelab root-disk redundancy and backup policy remain unverified.
 
 ## Stop Sol from being the default (2026-11-13)
 
